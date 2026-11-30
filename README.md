@@ -21,7 +21,7 @@ Unzip interaction_csv (run in terminal)
 
 Import Drug Interaction Data
 - python manage.py shell
-- exec(open("interactions/import_data.py").read())
+- exec(open("import_data.py").read())
 - exit()
 
 
