@@ -2,7 +2,7 @@ import csv
 from pathlib import Path
 from interactions.models import DrugInteraction
 
-csv_folder = Path("interaction_csv/interaction_csv")
+csv_folder = Path("interaction_csv")
 
 for csv_file in csv_folder.glob("*.csv"):
     with open(csv_file, "r", encoding="utf-8-sig") as file:
