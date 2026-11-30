@@ -16,6 +16,9 @@ Install Django (run in terminal)
 Create Database Migrations (run in terminal)
 - python manage.py migrate
 
+Unzip interaction_csv (run in terminal)
+- unzip interaction_csv.zip
+
 Import Drug Interaction Data
 - python manage.py shell
 - exec(open("interactions/import_data.py").read())
