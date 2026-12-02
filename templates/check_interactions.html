@@ -4,7 +4,12 @@
 
 <h1>Check Interactions</h1>
 
-<p>Enter two drugs to check for interactions: </p>
+<div style="max-width: 500px; margin: 2rem auto; text-align: center;">
+    <section>
+        <p>Enter two drugs to check for interactions: </p>
+    </section>
+</div>
+
 
 <form method="Post">
     {% csrf_token %}
@@ -21,23 +26,25 @@
     <button type="submit">Find Interactions</button>
 </form>
 
-{% if error %}
-    <section>
-        <h2>Check Your Entry</h2>
-        <p>{{ error }}</p>
-    </section>
-{% elif interaction %}
-    <section>
-        <h2>Interaction Found</h2>
+<div style="max-width: 500px; margin: 2rem auto; text-align: center;">
+    {% if error %}
+        <section>
+            <h2>Check Your Entry</h2>
+            <p>{{ error }}</p>
+        </section>
+    {% elif interaction %}
+        <section>
+            <h2>Interaction Found</h2>
 
-        <p>First Drug: {{ interaction.drug_a }}</p>
-        <p>Second Drug: {{ interaction.drug_b }}</p>
-        <p>Interaction Level: {{ interaction.level }}</p>
-    </section>
-{% elif searched %}
-    <section>
-        <h2>No Interactions Found</h2>
-        <p>No known interaction found in our data.</p>
-    </section>
+            <p>First Drug: {{ interaction.drug_a }}</p>
+            <p>Second Drug: {{ interaction.drug_b }}</p>
+            <p>Interaction Level: {{ interaction.level }}</p>
+        </section>
+    {% elif searched %}
+        <section>
+            <h2>No Interactions Found</h2>
+            <p>No known interaction found in our data.</p>
+        </section>
+    </div>
 {% endif %}
 {% endblock %}
