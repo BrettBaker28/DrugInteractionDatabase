@@ -2,12 +2,13 @@
 {% block title %}Home{% endblock %}
 {% block content %}
 
+
 <h1>Check Interactions</h1>
 
 <div style="max-width: 500px; margin: 2rem auto; text-align: center;">
     <section>
         <p>
-           Disclaimer: The information provided by this website should not be taken as medical 
+           Disclaimer: The information provided by this website should not be taken as medical
            advice. Consult your doctor before making any decisions regarding medication.
         </p>
         <p>Enter two drugs to check for interactions: </p>
@@ -20,11 +21,17 @@
 
     <div>
         <label for="drug1">First Drug</label>
-        <input type="text" id="drug1" name="drug1" placeholder="Enter Drug Name" value="{{ drug1 }}" required>
+        <div class="autocomplete-wrapper">
+            <input type="text" id="drug1" name="drug1" placeholder="Enter Drug Name" value="{{ drug1 }}" required>
+            <ul id="drug1-suggestions" class="autocomplete-list"></ul>
+        </div>
     </div>
     <div>
         <label for="drug2">Second Drug</label>
-        <input type="text" id="drug2" name="drug2" placeholder="Enter Drug Name" value="{{ drug2 }}" required>
+        <div class="autocomplete-wrapper">
+            <input type="text" id="drug2" name="drug2" placeholder="Enter Drug Name" value="{{ drug2 }}" required>
+            <ul id="drug2-suggestions" class="autocomplete-list"></ul>
+        </div>
     </div>
 
     <button type="submit">Find Interactions</button>
@@ -49,6 +56,47 @@
             <h2>No Interactions Found</h2>
             <p>No known interaction found in our data.</p>
         </section>
-    </div>
 {% endif %}
+</div>
+
+<script>
+    function setupAutocomplete(inputId, listId) {
+        const input = document.getElementById(inputId);
+        const list = document.getElementById(listId);
+
+        input.addEventListener('input', async function() {
+            const query = this.value.trim();
+
+            if(query.length < 1) return;
+
+            try {
+                const response = await fetch(`{% url 'autocomplete' %}?q=${encodeURIComponent(query)}`);
+                const data = await response.json();
+
+                list.innerHTML = '';
+
+                data.suggestions.forEach(item => {
+                    const li = document.createElement('li');
+                    const drugName = typeof item === 'string' ? item: item.name;
+                    li.textContent = drugName;
+
+                    li.addEventListener('click', () => {
+                        input.value = drugName;
+                        list.innerHTML = '';
+                    });
+
+                    list.appendChild(li);
+                });
+
+            } catch (err)
+            {
+                console.error('Autocomplete failed ', err);
+            }
+        });
+    }
+
+    setupAutocomplete('drug1', 'drug1-suggestions');
+    setupAutocomplete('drug2', 'drug2-suggestions');
+</script>
+
 {% endblock %}

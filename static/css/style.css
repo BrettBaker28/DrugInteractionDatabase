@@ -198,3 +198,52 @@ button:hover {
 .navbar-links a:hover {
     color: #ffcccc;
 }
+
+.autocomplete-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.autocomplete-wrapper input {
+    box-sizing: border-box;
+}
+
+.autocomplete-list {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border: 1px solid #dddddd;
+    border-top: none;
+    border-radius: 0 0 4px 4px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-height: 200px;
+    overflow-y: auto;
+    z-index: 1000;
+    box-shadow: 0 4px 5px rgba(0, 0, 0, 0.1);
+    text-align: left;
+}
+
+.autocomplete-list:empty{
+    display:none;
+}
+
+.autocomplete-list li {
+    padding: 8px 10px;
+    cursor: pointer;
+    color: #333333;
+    font-size: 14px;
+    border-bottom: 1px solid #f2f2f2;
+}
+
+.autocomplete-list li:last-child {
+    border-bottom: none;
+}
+
+.autocomplete-list li:hover {
+    background-color: #ffcccc;
+    color: #b22222;
+}
